@@ -1,36 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MisRecetas 🍳
 
-## Getting Started
+Una aplicación web de recetas completa, diseñada para amantes de la cocina que desean descubrir, guardar y compartir sus platos favoritos. Construida con **Next.js 14**, **TypeScript** y **Supabase**, enfocada en un diseño limpio, moderno y responsivo usando CSS nativo.
 
-First, run the development server:
+## Características Principales ✨
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Exploración de Recetas:** Listado paginado con búsqueda en tiempo real y filtrado por categorías.
+- **Detalle de Receta:** Vista completa con ingredientes, pasos detallados, tiempo de preparación, nivel de dificultad y likes.
+- **Sistema de Usuarios:** Registro e inicio de sesión seguros mediante Supabase Auth.
+- **Interacción Social:**
+  - Votar recetas (Like / Dislike).
+  - Guardar recetas en **Favoritos** personales.
+  - Sistema de comentarios en cada receta (con soporte para respuestas del autor).
+- **Gestión de Perfil:**
+  - Subida de foto de perfil (con validación de tamaño, peso y formato).
+  - Edición de información personal (Nombre, Biografía).
+  - Cambio de email y contraseña.
+- **Panel de Creador:**
+  - Creación y edición de recetas propias.
+  - Gestión dinámica de lista de ingredientes y pasos de preparación.
+  - Eliminación de recetas.
+- **Diseño a Medida:** Sistema de diseño puro en CSS (`globals.css`) sin frameworks externos, utilizando variables CSS, tipografía moderna, notificaciones Toast visuales e iconos integrados.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Stack Tecnológico 🛠️
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Frontend:**
+  - [Next.js 14](https://nextjs.org/) (App Router, Server Components)
+  - [React 18](https://react.dev/)
+  - [TypeScript](https://www.typescriptlang.org/)
+  - CSS3 (Nativo, Variables CSS, Flexbox/Grid)
+- **Backend & Base de Datos:**
+  - [Supabase](https://supabase.com/) (PostgreSQL, Auth, Storage)
+  - `@supabase/ssr` para autenticación con cookies en Server/Client Components.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Estructura de la Base de Datos 🗄️
 
-## Learn More
+El proyecto utiliza PostgreSQL alojado en Supabase con las siguientes tablas principales:
+- `profiles`: Extensión de datos de usuario (nombre, biografía, avatar).
+- `recipes`: Información principal de la receta.
+- `categories`: Tipos de receta (Entrante, Principal, Postre, etc).
+- `recipe_ingredients`: Relación muchos-a-muchos con cantidades.
+- `ingredients`: Catálogo base de ingredientes.
+- `votes`: Sistema de likes/dislikes por usuario.
+- `favorites`: Relación usuario-receta guardada.
+- `comments`: Sistema de comentarios y respuestas.
 
-To learn more about Next.js, take a look at the following resources:
+## Instalación y Desarrollo Local 💻
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. **Clonar el repositorio y entrar en la carpeta:**
+   ```bash
+   cd misrecetas-app
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+2. **Instalar dependencias:**
+   ```bash
+   npm install
+   ```
 
-## Deploy on Vercel
+3. **Configurar Variables de Entorno:**
+   Crea un archivo `.env.local` en la raíz del proyecto (`misrecetas-app/`) con tus credenciales de Supabase:
+   ```env
+   NEXT_PUBLIC_SUPABASE_URL=tu_supabase_url
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=tu_supabase_anon_key
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+4. **Ejecutar el servidor de desarrollo:**
+   ```bash
+   npm run dev
+   ```
+   Abre [http://localhost:3000](http://localhost:3000) en tu navegador para ver la aplicación.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Decisiones Técnicas y Estilo 🎨
+
+- **CSS Centralizado:** Todo el diseño parte de un único archivo `src/styles/globals.css`. Se utiliza un `font-size` base en el `html` de `62.5%` para que `1rem = 10px`, facilitando medidas proporcionales.
+- **Server Actions vs Client Components:** Se maximiza el uso de componentes de servidor para SEO (como el listado y detalle público) y se reserva `'use client'` estrictamente para interactividad (formularios, validaciones, toasts).
+- **Notificaciones (Toasts):** Se implementó un sistema de notificaciones propio de uso global sin dependencias (evitando los molestos `alert` nativos).
+- **Seguridad (RLS):** Toda la lógica de "quién puede editar qué" está fuertemente doble-asegurada (frontend + Row Level Security en la BD de Supabase).
+
+---
+**Desarrollado y estructurado según las especificaciones del cliente.**
